@@ -94,7 +94,7 @@ footer{padding:40px 0;text-align:center;color:var(--muted);font-size:.85rem;bord
     <h1>刘诗宇</h1>
     <p class="subtitle">具身智能算法 / <span>VLA 与机器人操控</span></p>
     <p class="school"><span>南洋理工大学</span><i aria-hidden="true">·</i><span>计算机控制与自动化硕士在读</span><i aria-hidden="true">·</i><span>预计 2027 年 6 月毕业</span></p>
-    <p class="bio">在松延动力参与双臂咖啡制作与动态抓放的策略训练和真机部署，负责包袜任务的价值模型训练与消融实验。</p>
+    <p class="bio">在松延动力参与双臂策略训练与真机部署，负责价值模型训练与消融实验。</p>
     <div class="tags">
       <span class="tag">VLA</span>
       <span class="tag">双臂操控</span>
@@ -129,7 +129,7 @@ footer{padding:40px 0;text-align:center;color:var(--muted);font-size:.85rem;bord
   <!-- Coffee and Pick & Place -->
   <div class="project" id="bimanual-vla">
     <div class="project-header">
-      <h3>Bimanual VLA Policy Training and Deployment</h3>
+      <h3>Bimanual VLA for Coffee Making and Pick &amp; Place</h3>
       <span class="date">2026.09 – 2026.12</span>
     </div>
     <div class="tech">
@@ -139,12 +139,9 @@ footer{padding:40px 0;text-align:center;color:var(--muted);font-size:.85rem;bord
       <span class="tag">Done Head</span>
     </div>
     <ul>
-      <li>基于 OpenPI 微调 π<sub>0.5</sub>，融合头部、双腕图像与本体状态，预测 50 步、每步 16 维的双臂动作</li>
-      <li>采用 Training-time RTC 补偿推理时延，按近 8 次推理往返时延的 P90 调整动作前缀长度，支持异步推理与 30 Hz 动作执行</li>
-      <li>Coffee 任务中，只有当 Done Head 对连续 3 个新动作块预测的完成概率均达阈值时，才切换到下一阶段</li>
-      <li>双臂协作完成磨粉、压粉、旋锁粉柄、取杯萃取与卸柄冲洗，真机整杯制作成功率估计在 95% 以上</li>
-      <li>Pick &amp; Place 的 99 个子集中，6 个专项抓取集占总帧数的 5.38%。按 1∶3 混采专项组与其余数据，将专项采样概率固定为 25%</li>
-      <li>真机收纳时，机械臂随收纳篮移动调整落点，物品掉落后由另一臂补抓。单次抓放成功率估计在 95% 以上</li>
+      <li>微调 π<sub>0.5</sub> 双臂策略，用 RTC 补偿推理时延，以 30 Hz 执行动作</li>
+      <li>用 Done Head 衔接磨粉、压粉、萃取和冲洗，真机整杯制作成功率估计在 95% 以上</li>
+      <li>混采专项示教，验证收纳篮移动时的落点调整和换臂补抓。真机单次抓放成功率估计在 95% 以上</li>
     </ul>
     <div class="demos">
       <div class="demo-item" id="coffee">
@@ -165,21 +162,17 @@ footer{padding:40px 0;text-align:center;color:var(--muted);font-size:.85rem;bord
   <!-- Value Model -->
   <div class="project" id="value-model">
     <div class="project-header">
-      <h3>Progress Estimation and Failure Detection for Bimanual Sock Packing</h3>
+      <h3>Value Model for Bimanual Sock Packing</h3>
       <span class="date">2026.09 – 2026.12</span>
     </div>
     <div class="tech">
-      <span class="tag">Value Model</span>
       <span class="tag">CLIP</span>
       <span class="tag">SARM</span>
       <span class="tag">Temporal Difference</span>
     </div>
     <ul>
-      <li>融合三路图像的 CLIP 特征与双臂状态，用 SARM 识别分袜、叠放、对折、翻包等六个阶段并估计阶段内进度</li>
-      <li>针对翻包失败后评分仍上升的问题，引入时序差分（TD）训练。基于 4 种监督数据组合开展 7 组实验，对比交替更新与联合更新</li>
-      <li>在 48 条验证轨迹上调优 TD 权重与预热步数。以 1,000 步纯监督训练为基线，实验组另用 302 条轨迹进行 1,000 次 TD 更新</li>
-      <li>在 74 条真机轨迹上按最后 1 秒的平均分识别失败，AUROC 从 0.9588 升至 0.9691</li>
-      <li>在 80 条验证轨迹上，操作进度预测的均方误差（MSE）从 0.000380 降至 0.000278</li>
+      <li>负责包袜进度模型的时序差分（TD）训练与消融实验，减少翻包失败后仍给出高分的情况</li>
+      <li>加入 TD 训练后，74 条真机轨迹的失败识别 AUROC 从 0.9588 升至 0.9691</li>
     </ul>
     <div class="demos">
       <div class="demo-item">
@@ -194,22 +187,18 @@ footer{padding:40px 0;text-align:center;color:var(--muted);font-size:.85rem;bord
   <!-- Data preprocessing -->
   <div class="project" id="data-preprocessing">
     <div class="project-header">
-      <h3>Cross-Embodiment Data Preprocessing for GR00T</h3>
+      <h3>Cross-Embodiment Data Preprocessing</h3>
       <span class="date">2026.09 – 2026.12</span>
     </div>
     <div class="tech">
       <span class="tag">LeRobot v2.1</span>
       <span class="tag">GR00T</span>
-      <span class="tag">URDF</span>
       <span class="tag">RoboCOIN</span>
       <span class="tag">DROID</span>
     </div>
     <ul>
-      <li>面向单臂、双臂及人形机器人，统一关节顺序、夹爪开度与相机映射，按需用 URDF 正运动学补全每臂 9 维末端目标位姿（XYZ + Rot6D）</li>
-      <li>协作设计涵盖时序对齐、运动学一致性、轨迹突变、极值与视频质量的 5 类自动质检规则，累计检查 118,511 条轨迹</li>
-      <li>根据归一化互相关峰值对齐指令与反馈，再计算运动方向一致率。结合多视角帧差与本体运动识别冗余静止段</li>
-      <li>复核 RoboCOIN 松灵双臂的 43,778 条轨迹后，建议暂时隔离其中 360 条末端位姿异常轨迹</li>
-      <li>结合任务成功标签，从 DROID 的 74,733 条单臂轨迹中筛选并导出 64,260 条，按 LeRobot v2.1 格式组织并通过 GR00T 加载验证</li>
+      <li>统一单臂、双臂和人形机器人的关节、夹爪与相机数据，补全末端目标位姿</li>
+      <li>协作设计 5 类质检规则，累计检查 118,511 条轨迹，从 DROID 筛选导出 64,260 条</li>
     </ul>
   </div>
 </div>
@@ -218,8 +207,7 @@ footer{padding:40px 0;text-align:center;color:var(--muted);font-size:.85rem;bord
 <!-- PROJECTS -->
 <section id="projects">
 <div class="container">
-  <h2>Research Projects</h2>
-  <p class="section-desc">研究扩散策略的安全引导、人形机器人 VLA 部署、三维点云避障与双臂模仿学习</p>
+  <h2 style="margin-bottom:36px">Research Projects</h2>
 
   <!-- Project 1: IDSG -->
   <div class="project">
@@ -231,16 +219,12 @@ footer{padding:40px 0;text-align:center;color:var(--muted);font-size:.85rem;bord
       <span class="tag">独立完成</span>
       <span class="tag">拟投递 TNNLS 2027</span>
       <span class="tag">Diffusion Policy</span>
-      <span class="tag">Geometric Safety</span>
-      <span class="tag">PushT</span>
       <span class="tag">UR5e</span>
     </div>
     <ul>
-      <li>针对任务中新出现的障碍物，在扩散策略去噪过程中引入几何安全引导，无需重新训练策略</li>
-      <li>用 soft-min 聚合机器人与障碍物的间距，构造可微安全能量，通过代理动力学将梯度反传至动作空间</li>
-      <li>延迟引入安全梯度，并用信赖域投影限制单步修正幅度，减少对原轨迹的干扰</li>
-      <li>PushT 仿真覆盖 4 种布局，每组 4,000 回合。加入引导后，碰撞率从 79.6% 降至 41.6%，无碰撞完成率从 11.1% 升至 23.7%</li>
-      <li>UR5e 单障碍取放实验中，固定模型权重与 DDIM 配置。加入引导后，碰撞率从 8/10 降至 1/10，无碰撞完成率从 2/10 升至 8/10</li>
+      <li>在扩散策略去噪时引入几何安全引导，无需重训即可针对新增障碍物修正动作</li>
+      <li>PushT 仿真每组 4,000 回合，碰撞率从 79.6% 降至 41.6%，无碰撞完成率从 11.1% 升至 23.7%</li>
+      <li>UR5e 单障碍取放中，碰撞率从 8/10 降至 1/10，无碰撞完成率从 2/10 升至 8/10</li>
     </ul>
     <div class="demos">
       <div class="demo-item">
@@ -255,25 +239,19 @@ footer{padding:40px 0;text-align:center;color:var(--muted);font-size:.85rem;bord
   <!-- Project 2: Unitree G1 VLA -->
   <div class="project">
     <div class="project-header">
-      <h3>Teleoperation and VLA Policy Deployment on Unitree G1</h3>
+      <h3>Unitree G1 Teleoperation and VLA Deployment</h3>
       <span class="date">2025.12 – 2026.05</span>
     </div>
     <div class="tech">
       <span class="tag">课题组项目 · 主导</span>
       <span class="tag">PICO</span>
       <span class="tag">LeRobot</span>
-      <span class="tag">π<sub>0.5</sub></span>
-      <span class="tag">SmolVLA</span>
       <span class="tag">GR00T</span>
-      <span class="tag">MuJoCo</span>
       <span class="tag">SAM 2</span>
     </div>
     <ul>
-      <li>设计 G1 上肢与全身遥操作方案，将 PICO 采集的头部、手部和腿部动作重定向至机器人，同步记录多视角图像与示教轨迹</li>
-      <li>基于 LeRobot 统一不同手型的状态与动作表示，适配 π<sub>0.5</sub>、SmolVLA 和 GR00T</li>
-      <li>在 MuJoCo 中验证动作范围与稳定性后，将 π<sub>0.5</sub> 和 GR00T 部署至 G1。为避免推理阻塞控制，将策略推理与 250 Hz DDS 关节伺服解耦</li>
-      <li>用 SAM 2 跟踪目标。面包入碗时用轮廓标出面包和指定碗，抓取锤子时用注视点热力图标明抓取部位</li>
-      <li>每种方法在两项真机任务中各测试 60 次。仅加入视觉提示后，总成功率从 26.7%（32/120）升至 51.7%（62/120）</li>
+      <li>搭建 G1 上肢与全身遥操作系统，部署 π<sub>0.5</sub> 和 GR00T，将策略推理与 250 Hz 关节伺服解耦</li>
+      <li>在面包入碗和抓取锤子任务中，仅加入视觉提示后，成功率从 26.7% 升至 51.7%（每组 120 次）</li>
     </ul>
     <div class="demos">
       <div class="demo-item">
@@ -294,23 +272,18 @@ footer{padding:40px 0;text-align:center;color:var(--muted);font-size:.85rem;bord
   <!-- Project 3: 3D Collision-Aware -->
   <div class="project">
     <div class="project-header">
-      <h3>Point Cloud–Based Imitation Learning and Collision Avoidance for a Rokae Arm</h3>
+      <h3>Rokae · 3D Imitation Learning and Collision Avoidance</h3>
       <span class="date">2026.03 – 2026.08</span>
     </div>
     <div class="tech">
       <span class="tag">课题组项目 · 独立完成</span>
-      <span class="tag">Rokae 7DoF</span>
       <span class="tag">DP3-Joint</span>
       <span class="tag">Point Cloud</span>
-      <span class="tag">CoACD</span>
       <span class="tag">GJK++</span>
     </div>
     <ul>
-      <li>用 DP3-Joint 融合机械臂表面点、障碍物点云、目标点与关节状态，预测七自由度关节动作</li>
-      <li>对凸障碍物拟合凸包，用 CoACD 分解非凸物体。通过 GJK++ 计算各连杆与障碍物的最小间距，按风险选择直接执行、局部修正或重规划</li>
-      <li>在 MotionBenchMaker（MBM）中进行 800 组仿真测试，以未加入碰撞检测与轨迹修正的 DP3-Joint 为基线</li>
-      <li>加入碰撞检测与轨迹修正后，任务成功率从 33.9% 升至 54.9%，碰撞率从 36.1% 降至 18.6%</li>
-      <li>与珞石团队完成遥操作联调和位姿标定，在真机上验证越障抓放</li>
+      <li>为 DP3-Joint 加入连杆碰撞检测与轨迹修正，在珞石单臂真机上验证越障抓放</li>
+      <li>在 800 组 MBM 仿真测试中，任务成功率从 33.9% 升至 54.9%，碰撞率从 36.1% 降至 18.6%</li>
     </ul>
     <div class="demos">
       <div class="demo-item">
@@ -325,23 +298,18 @@ footer{padding:40px 0;text-align:center;color:var(--muted);font-size:.85rem;bord
   <!-- Project 4: Affordance Bimanual -->
   <div class="project">
     <div class="project-header">
-      <h3>Affordance-Guided Bimanual Imitation Learning on a Rokae Robot</h3>
+      <h3>Rokae · Affordance-Guided Bimanual Imitation Learning</h3>
       <span class="date">2026.05 – 2026.08</span>
     </div>
     <div class="tech">
       <span class="tag">课题组项目 · 负责真机实现</span>
       <span class="tag">PICO</span>
-      <span class="tag">SAPIEN</span>
-      <span class="tag">Affordance</span>
       <span class="tag">ManiFlow</span>
       <span class="tag">FiLM</span>
     </div>
     <ul>
-      <li>负责 PICO 双臂遥操作与真机部署，完成相机标定和点云坐标变换，将策略预测的动作块接入双臂控制系统</li>
-      <li>在 SAPIEN 中从场景网格采样点云，逐点生成可供性热力图，引导双臂对准抓取与插入位置</li>
-      <li>用 MLP 将热力图特征映射为 FiLM 缩放与平移参数，调制 ManiFlow 视觉特征。训练与推理均缓存首帧热力图以对齐输入分布</li>
-      <li>加入可供性特征后，仿真成功率从 78% 升至 92%</li>
-      <li>双瓶协同抓取、牙刷插入牙缸等任务的真机成功率约为 80%</li>
+      <li>负责双臂遥操作、相机标定与策略部署，双瓶抓取、牙刷插入牙缸等真机任务成功率约为 80%</li>
+      <li>用 FiLM 将可供性热力图融入 ManiFlow，仿真成功率从 78% 升至 92%</li>
     </ul>
     <div class="demos">
       <div class="demo-item">
