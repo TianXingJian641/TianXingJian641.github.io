@@ -172,7 +172,7 @@ footer{padding:40px 0;text-align:center;color:var(--muted);font-size:.85rem;bord
 <section id="projects">
 <div class="container">
   <h2>Research Projects</h2>
-  <p class="section-desc">具身智能方向研究项目，涵盖安全引导扩散策略、VLA 部署、3D 碰撞感知和 Affordance 引导模仿学习</p>
+  <p class="section-desc">研究扩散策略的安全引导、人形机器人 VLA 部署、三维点云避障与双臂模仿学习</p>
 
   <!-- Project 1: IDSG -->
   <div class="project">
@@ -181,23 +181,26 @@ footer{padding:40px 0;text-align:center;color:var(--muted);font-size:.85rem;bord
       <span class="date">2025.09 – 2026.08</span>
     </div>
     <div class="tech">
+      <span class="tag">独立完成</span>
+      <span class="tag">拟投递 TNNLS 2027</span>
       <span class="tag">Diffusion Policy</span>
       <span class="tag">Geometric Safety</span>
-      <span class="tag">UR5</span>
+      <span class="tag">PushT</span>
+      <span class="tag">UR5e</span>
     </div>
     <ul>
-      <li>提出在 Diffusion Policy 去噪过程中注入几何安全引导的方法</li>
-      <li>设计 clearance soft-min proxy 建模动态间距</li>
-      <li>引入 trust-region projection + delayed activation 策略</li>
-      <li>PushT 等 4 个环境中 Safe Success 提升 38.0%，碰撞减少 12.6%</li>
-      <li>在 UR5 真机上验证 IDSG 安全避障抓取</li>
+      <li>针对任务中新出现的障碍物，在扩散策略去噪过程中引入几何安全引导，无需重新训练策略</li>
+      <li>用 soft-min 聚合机器人与障碍物的间距，构造可微安全能量，通过代理动力学将梯度反传至动作空间</li>
+      <li>延迟引入安全梯度，并用信赖域投影限制单步修正幅度，减少对原轨迹的干扰</li>
+      <li>PushT 仿真覆盖 4 种布局，每组 4,000 回合。加入引导后，碰撞率从 79.6% 降至 41.6%，无碰撞完成率从 11.1% 升至 23.7%</li>
+      <li>UR5e 单障碍取放实验中，固定模型权重与 DDIM 配置。加入引导后，碰撞率从 8/10 降至 1/10，无碰撞完成率从 2/10 升至 8/10</li>
     </ul>
     <div class="demos">
       <div class="demo-item">
         <video controls muted loop preload="metadata">
           <source src="ur5_IDSG_%E9%81%BF%E9%9A%9C%E6%8A%93%E5%8F%96.mp4" type="video/mp4">
         </video>
-        <div class="demo-label">UR5 IDSG 安全避障抓取</div>
+        <div class="demo-label">UR5e · 单障碍取放</div>
       </div>
     </div>
   </div>
@@ -205,36 +208,38 @@ footer{padding:40px 0;text-align:center;color:var(--muted);font-size:.85rem;bord
   <!-- Project 2: Unitree G1 VLA -->
   <div class="project">
     <div class="project-header">
-      <h3>Unitree G1 Teleoperation-to-VLA Policy Deployment System</h3>
+      <h3>Teleoperation and VLA Policy Deployment on Unitree G1</h3>
       <span class="date">2025.12 – 2026.05</span>
     </div>
     <div class="tech">
-      <span class="tag">Unitree G1</span>
+      <span class="tag">课题组项目 · 主导</span>
+      <span class="tag">PICO</span>
       <span class="tag">LeRobot</span>
-      <span class="tag">Pi0.5</span>
+      <span class="tag">π<sub>0.5</sub></span>
+      <span class="tag">SmolVLA</span>
       <span class="tag">GR00T</span>
-      <span class="tag">DDS</span>
-      <span class="tag">SAM2</span>
+      <span class="tag">MuJoCo</span>
+      <span class="tag">SAM 2</span>
     </div>
     <ul>
-      <li>搭建 Unitree G1 人形机器人遥操作采集与 VLA 部署全流程</li>
-      <li>基于 unitree_mujoco 搭建仿真环境验证 VLA 策略</li>
-      <li>在 LeRobot 框架下训练 G1 的 Pi0.5 / SmolVLA / GR00T 策略</li>
-      <li>解决 Pi0.5/GR00T 30Hz → 250Hz DDS 通信频率匹配问题</li>
-      <li>引入 SAM2 生成 contour/heatmap observation，成功率 26.7% → 51.7%</li>
+      <li>设计 G1 上肢与全身遥操作方案，将 PICO 采集的头部、手部和腿部动作重定向至机器人，同步记录多视角图像与示教轨迹</li>
+      <li>基于 LeRobot 统一不同手型的状态与动作表示，适配 π<sub>0.5</sub>、SmolVLA 和 GR00T</li>
+      <li>在 MuJoCo 中验证动作范围与稳定性后，将 π<sub>0.5</sub> 和 GR00T 部署至 G1。为避免推理阻塞控制，将策略推理与 250 Hz DDS 关节伺服解耦</li>
+      <li>用 SAM 2 跟踪目标。面包入碗时用轮廓标出面包和指定碗，抓取锤子时用注视点热力图标明抓取部位</li>
+      <li>每种方法在两项真机任务中各测试 60 次。仅加入视觉提示后，总成功率从 26.7%（32/120）升至 51.7%（62/120）</li>
     </ul>
     <div class="demos">
       <div class="demo-item">
         <video autoplay muted loop playsinline preload="auto">
           <source src="g1_upper_body_vla.mp4" type="video/mp4">
         </video>
-        <div class="demo-label">G1 人形上肢 VLA 策略</div>
+        <div class="demo-label">G1 上肢操作 · 面包入碗</div>
       </div>
       <div class="demo-item">
         <video autoplay muted loop playsinline preload="auto">
           <source src="g1_full_body_vla.mp4" type="video/mp4">
         </video>
-        <div class="demo-label">G1 人形全身 VLA 策略</div>
+        <div class="demo-label">G1 全身操作 · 移动递送</div>
       </div>
     </div>
   </div>
@@ -242,27 +247,30 @@ footer{padding:40px 0;text-align:center;color:var(--muted);font-size:.85rem;bord
   <!-- Project 3: 3D Collision-Aware -->
   <div class="project">
     <div class="project-header">
-      <h3>3D Collision-Aware Generative Imitation Learning on Rokae Robot</h3>
+      <h3>Point Cloud–Based Imitation Learning and Collision Avoidance for a Rokae Arm</h3>
       <span class="date">2026.03 – 2026.08</span>
     </div>
     <div class="tech">
+      <span class="tag">课题组项目 · 独立完成</span>
       <span class="tag">Rokae 7DoF</span>
-      <span class="tag">DP3</span>
+      <span class="tag">DP3-Joint</span>
       <span class="tag">Point Cloud</span>
+      <span class="tag">CoACD</span>
       <span class="tag">GJK++</span>
     </div>
     <ul>
-      <li>基于 DP3-Joint 实现 7DoF 机械臂的 3D 扩散策略</li>
-      <li>结合 GJK++ 碰撞检测进行 refinement 与 replan</li>
-      <li>800 场景 MBM benchmark: 成功率 33.9% → 54.9% (+21pp)，碰撞率 36.1% → 18.6% (-17.5pp)</li>
-      <li>在 Rokae 真机上验证 3D 碰撞感知避障抓取</li>
+      <li>用 DP3-Joint 融合机械臂表面点、障碍物点云、目标点与关节状态，预测七自由度关节动作</li>
+      <li>对凸障碍物拟合凸包，用 CoACD 分解非凸物体。通过 GJK++ 计算各连杆与障碍物的最小间距，按风险选择直接执行、局部修正或重规划</li>
+      <li>在 MotionBenchMaker（MBM）中进行 800 组仿真测试，以未加入碰撞检测与轨迹修正的 DP3-Joint 为基线</li>
+      <li>加入碰撞检测与轨迹修正后，任务成功率从 33.9% 升至 54.9%，碰撞率从 36.1% 降至 18.6%</li>
+      <li>与珞石团队完成遥操作联调和位姿标定，在真机上验证越障抓放</li>
     </ul>
     <div class="demos">
       <div class="demo-item">
         <video controls muted loop preload="metadata">
           <source src="rokae_3D%E7%82%B9%E4%BA%91%E9%81%BF%E9%9A%9C_%E8%B6%8A%E9%9A%9C%E6%8A%93%E5%8F%96.mp4" type="video/mp4">
         </video>
-        <div class="demo-label">Rokae 3D 点云避障 - 越障抓取</div>
+        <div class="demo-label">珞石单臂 · 越障抓放</div>
       </div>
     </div>
   </div>
@@ -270,27 +278,30 @@ footer{padding:40px 0;text-align:center;color:var(--muted);font-size:.85rem;bord
   <!-- Project 4: Affordance Bimanual -->
   <div class="project">
     <div class="project-header">
-      <h3>Affordance-Guided Bimanual Imitation Learning on Rokae Robot</h3>
+      <h3>Affordance-Guided Bimanual Imitation Learning on a Rokae Robot</h3>
       <span class="date">2026.05 – 2026.08</span>
     </div>
     <div class="tech">
-      <span class="tag">Rokae Dual-Arm</span>
-      <span class="tag">ManiFlow Policy</span>
+      <span class="tag">课题组项目 · 负责真机实现</span>
+      <span class="tag">PICO</span>
+      <span class="tag">SAPIEN</span>
       <span class="tag">Affordance</span>
+      <span class="tag">ManiFlow</span>
       <span class="tag">FiLM</span>
     </div>
     <ul>
-      <li>搭建 Rokae 双臂 + Pico 遥操作采集 action chunk 数据</li>
-      <li>在 SAPIEN 中构建 Affordance Mesh 仿真环境</li>
-      <li>通过 FiLM 机制融合 Affordance 信息，成功率 78% → 92%</li>
-      <li>Affordance 引导使平均成功率提升 40%+ → 60%+</li>
+      <li>负责 PICO 双臂遥操作与真机部署，完成相机标定和点云坐标变换，将策略预测的动作块接入双臂控制系统</li>
+      <li>在 SAPIEN 中从场景网格采样点云，逐点生成可供性热力图，引导双臂对准抓取与插入位置</li>
+      <li>用 MLP 将热力图特征映射为 FiLM 缩放与平移参数，调制 ManiFlow 视觉特征。训练与推理均缓存首帧热力图以对齐输入分布</li>
+      <li>加入可供性特征后，仿真成功率从 78% 升至 92%</li>
+      <li>双瓶协同抓取、牙刷插入牙缸等任务的真机成功率约为 80%</li>
     </ul>
     <div class="demos">
       <div class="demo-item">
         <video controls muted loop preload="metadata">
           <source src="rokae_affordence_%E5%8F%8C%E8%87%82%E9%A1%B9%E7%9B%AE%E5%8F%8C%E8%87%82%E6%8A%93%E5%8F%8C%E7%93%B6.mp4" type="video/mp4">
         </video>
-        <div class="demo-label">双臂抓双瓶</div>
+        <div class="demo-label">双瓶协同抓取</div>
       </div>
       <div class="demo-item">
         <video controls muted loop preload="metadata">
