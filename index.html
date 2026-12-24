@@ -45,6 +45,11 @@ section .section-desc{text-align:center;color:var(--muted);margin-bottom:48px;ma
 .demo-item{border-radius:12px;overflow:hidden;background:#f1f5f9;position:relative}
 .demo-item video,.demo-item img{width:100%;display:block}
 .demo-item .demo-label{padding:8px 14px;background:rgba(0,0,0,.04);font-size:.82rem;color:var(--text);font-weight:500;text-align:center}
+#internship{padding-bottom:0;scroll-margin-top:20px}
+#internship .project:last-child{margin-bottom:0}
+#internship [id]{scroll-margin-top:78px}
+#internship video{aspect-ratio:16/9;object-fit:contain;background:#111827}
+@media(max-width:360px){nav a{font-size:.8rem}}
 /* SKILLS */
 .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
 .skill-card{background:var(--card);border-radius:12px;padding:24px;border:1px solid rgba(0,0,0,.06)}
@@ -87,11 +92,81 @@ footer{padding:40px 0;text-align:center;color:var(--muted);font-size:.85rem;bord
 <!-- NAV -->
 <nav>
   <ul>
+    <li><a href="#internship">Internship</a></li>
     <li><a href="#projects">Projects</a></li>
     <li><a href="#skills">Skills</a></li>
     <li><a href="#education">Education</a></li>
   </ul>
 </nav>
+
+<!-- INTERNSHIP -->
+<section id="internship">
+<div class="container">
+  <h2>Internship Experience</h2>
+  <p class="section-desc">松延动力 · 具身智能算法实习生（VLA）</p>
+
+  <!-- Coffee and Pick & Place -->
+  <div class="project" id="bimanual-vla">
+    <div class="project-header">
+      <h3>Bimanual VLA Policy Training and Deployment</h3>
+      <span class="date">2026.09 – 2026.12</span>
+    </div>
+    <div class="tech">
+      <span class="tag">OpenPI</span>
+      <span class="tag">π<sub>0.5</sub></span>
+      <span class="tag">Training-time RTC</span>
+      <span class="tag">Done Head</span>
+    </div>
+    <ul>
+      <li>基于 OpenPI 微调 π<sub>0.5</sub>，融合头部、双腕图像与本体状态，预测 50 步、每步 16 维的双臂动作</li>
+      <li>采用 Training-time RTC 补偿推理时延，根据近期往返时延动态调整动作前缀，支持异步推理与 30 Hz 动作执行</li>
+      <li>Coffee 任务中用 Done Head 判断各阶段是否完成，衔接磨粉、压粉、旋锁粉柄、取杯萃取与卸柄冲洗</li>
+      <li>Pick &amp; Place 任务中将专项抓取示教的采样概率设为 25%，真机验证收纳篮移动时的落点调整及物品掉落后的换臂补抓</li>
+    </ul>
+    <div class="demos">
+      <div class="demo-item" id="coffee">
+        <video controls muted loop playsinline preload="metadata" poster="posters/noetix_coffee.jpg" aria-label="双臂协作制作意式咖啡">
+          <source src="noetix_coffee.mp4" type="video/mp4">
+        </video>
+        <div class="demo-label">Coffee · 双臂协作制作意式咖啡</div>
+      </div>
+      <div class="demo-item" id="pick-place">
+        <video controls muted loop playsinline preload="metadata" poster="posters/noetix_pick_place.jpg" aria-label="动态干扰下的双臂桌面收纳">
+          <source src="noetix_pick_place.mp4" type="video/mp4">
+        </video>
+        <div class="demo-label">Pick &amp; Place · 动态干扰下的双臂桌面收纳</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Value Model -->
+  <div class="project" id="value-model">
+    <div class="project-header">
+      <h3>Progress Estimation and Failure Detection for Bimanual Sock Packing</h3>
+      <span class="date">2026.09 – 2026.12</span>
+    </div>
+    <div class="tech">
+      <span class="tag">Value Model</span>
+      <span class="tag">CLIP</span>
+      <span class="tag">SARM</span>
+      <span class="tag">Temporal Difference</span>
+    </div>
+    <ul>
+      <li>融合三路图像的 CLIP 特征与双臂状态，用 SARM 识别分袜、叠放、对折、翻包等六个阶段并估计阶段内进度</li>
+      <li>针对翻包失败后评分仍上升的问题，引入时序差分（TD）训练，对比监督学习与 TD 的交替更新和联合更新</li>
+      <li>在 74 条真机轨迹上按最后 1 秒的平均分识别失败，加入 TD 训练后，AUROC 从 0.9588 提升至 0.9691</li>
+    </ul>
+    <div class="demos">
+      <div class="demo-item">
+        <video controls muted loop playsinline preload="metadata" poster="posters/noetix_value_model.jpg" aria-label="双臂包袜成功与失败案例的 TD 和 noTD 评分对比">
+          <source src="noetix_value_model.mp4" type="video/mp4">
+        </video>
+        <div class="demo-label">Value Model · TD 与 noTD 评分对比（双臂包袜验证集）</div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
 
 <!-- PROJECTS -->
 <section id="projects">
